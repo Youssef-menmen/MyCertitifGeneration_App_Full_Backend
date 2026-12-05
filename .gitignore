@@ -1,0 +1,22 @@
+# Build Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Configuration locale (contient des secrets) : seul l'exemple est versionné
+src/main/resources/application.properties
+.env
+.env.*
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
