@@ -1,0 +1,50 @@
+# =====================================================================
+# Configuration LOCALE. Copiez ce fichier en application.properties
+# (ignoré par git) puis remplacez les valeurs <...>.
+# =====================================================================
+spring.application.name=certgen
+server.port=8080
+
+# --- Base MySQL locale (XAMPP) ---
+# Pour PostgreSQL : jdbc:postgresql://HOST:PORT/DB?sslmode=require (et retirez driver-class-name)
+spring.datasource.url=jdbc:mysql://localhost:3306/certgen?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+spring.datasource.username=<utilisateur>
+spring.datasource.password=<mot-de-passe>
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.open-in-view=false
+spring.jpa.properties.hibernate.jdbc.time_zone=UTC
+
+spring.jackson.serialization.write-dates-as-timestamps=false
+spring.jackson.time-zone=UTC
+
+# --- Sécurité ---
+# 32 caractères minimum (ex. : openssl rand -base64 48)
+app.jwt.secret=<secret-jwt-de-32-caracteres-minimum>
+app.jwt.expiration-ms=28800000
+app.cors.origins=http://localhost:3000
+app.frontend-url=http://localhost:3000
+app.reset-token.validity-minutes=120
+# Durée de validité d'un lien d'invitation (heures) : 168 = 7 jours
+app.invitation.validity-hours=168
+
+# --- Super admin ---
+app.superadmin.username=youssef.assid
+app.superadmin.email=<email-du-super-admin>
+app.superadmin.full-name=Youssef Assid
+# Laisser vide : un mot de passe aléatoire est affiché dans les logs au 1er démarrage
+app.superadmin.initial-password=
+
+# --- Brevo : emails de compte (bienvenue, mot de passe oublié) ---
+brevo.api-key=<xkeysib-xxxxx>
+brevo.from-email=<expediteur-verifie@domaine>
+brevo.from-name=EMSI Certificats
+brevo.base-url=https://api.brevo.com
+
+# --- Assistant d'aide IA (Groq, gratuit) ---
+ai.base-url=https://api.groq.com/openai/v1
+ai.api-key=<gsk_xxxxx>
+ai.model=openai/gpt-oss-120b
+ai.max-tokens=800
+ai.daily-limit=30
+ai.reasoning-effort=low
